@@ -29,14 +29,16 @@ Create a production build with `npm run build`, or inspect it locally with `npm 
 
 ## GitHub Pages deployment
 
-The Vite base path is configured as `/studenthub/`. If your GitHub repository uses a different name, update `base` in `vite.config.js` to `/<repository-name>/` before deploying.
+The Vite base path is configured as `./`, so the built assets work on GitHub Pages project sites and root/custom-domain deployments.
 
-1. Push this project to a GitHub repository named `studenthub` (or update the base path).
-2. Install dependencies with `npm install`.
-3. Deploy with `npm run deploy`. This builds the site and publishes `dist` to the `gh-pages` branch.
-4. In GitHub, open **Settings → Pages** and choose the `gh-pages` branch as the deployment source.
+The recommended deployment method is GitHub Actions:
 
-The deployment command uses the included `gh-pages` development dependency and requires Git credentials with permission to push to the repository.
+1. Push this project to the `main` or `master` branch.
+2. In GitHub, open **Settings → Pages**.
+3. Set **Source** to **GitHub Actions**.
+4. The included workflow builds `dist` and deploys it on pushes to `main` or `master`.
+
+The legacy `npm run deploy` command also remains available; it builds and publishes `dist` to `gh-pages` and requires Git credentials with permission to push to the repository.
 
 ## Screenshots
 

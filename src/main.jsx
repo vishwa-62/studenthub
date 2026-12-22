@@ -9,7 +9,7 @@ import { ToastProvider } from './context/ToastContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/studenthub">
       <ThemeProvider>
         <StudentProvider>
           <ToastProvider>
